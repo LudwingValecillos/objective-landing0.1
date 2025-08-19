@@ -1,0 +1,288 @@
+---
+import {
+  Code2,
+  Rocket,
+  Users,
+  Target,
+  Heart,
+  CheckCircle,
+  ArrowRight,
+  Star,
+  Zap,
+  Monitor,
+  Layout,
+  Shield,
+} from "@lucide/astro";
+
+// Datos para Stats
+const stats = [
+  { number: "Rápido", label: "Tiempo de Respuesta" },
+  { number: "Flexible", label: "Adaptación a tus Necesidades" },
+  { number: "Seguro", label: "Confidencialidad Garantizada" },
+  { number: "Cercano", label: "Atención Personalizada" },
+];
+
+// Datos para Features
+const features = [
+  {
+    icon: Monitor,
+    title: "Desarrollo Web Personalizado",
+    description:
+      "Creamos sitios web únicos que reflejan tu marca y objetivos comerciales.",
+  },
+  {
+    icon: Layout,
+    title: "Diseño UI/UX Moderno",
+    description:
+      "Interfaces intuitivas y atractivas que mejoran la experiencia del usuario.",
+  },
+  {
+    icon: Shield,
+    title: "Seguridad Garantizada",
+    description:
+      "Implementamos las mejores prácticas de seguridad en cada proyecto.",
+  },
+  {
+    icon: Rocket,
+    title: "Alto Rendimiento",
+    description:
+      "Optimizamos cada aspecto para una velocidad y eficiencia máximas.",
+  },
+];
+
+// Datos para Testimonials
+const testimonials = [
+  {
+    name: "Carlos Rodriguez",
+    company: "TechCorp",
+    text: "El equipo entregó un producto excepcional que superó nuestras expectativas. Su profesionalismo y atención al detalle son incomparables.",
+    rating: 5,
+  },
+  {
+    name: "María González",
+    company: "InnovateSoft",
+    text: "La comunicación fue excelente durante todo el proyecto. Entendieron perfectamente nuestras necesidades y las transformaron en realidad.",
+    rating: 5,
+  },
+  {
+    name: "Juan Pérez",
+    company: "DigitalFlow",
+    text: "Su experiencia técnica y creatividad nos ayudaron a llevar nuestro proyecto al siguiente nivel. Altamente recomendados.",
+    rating: 5,
+  },
+];
+---
+
+<!-- Hero Section -->
+
+<section class="pt-20 sm:pt-24 pb-12  relative overflow-hidden">
+  <!-- Fondos flotantes -->
+  <div class="absolute inset-0 -z-10">
+    <div class="absolute top-[-2rem] left-[-2rem] w-64 h-64 bg-[#6ccff6]/20 rounded-full blur-3xl opacity-30 animate-float"></div>
+    <div
+      class="absolute bottom-[-2rem] right-[-2rem] w-64 h-64 bg-[#947b57]/20 rounded-full blur-3xl opacity-30 animate-float"
+      style="animation-delay: 2s"
+    ></div>
+  </div>
+
+  <div class="container mx-auto px-4">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+      <!-- Columna izquierda: texto -->
+      <div data-aos="fade-right" class="mb-8 lg:mb-0">
+        <div class="inline-flex items-center gap-2 bg-[#6ccff6]/10 text-[#6ccff6] rounded-full px-3 py-1 mb-6 hover-glow">
+          <Code2 class="h-4 w-4" />
+          <span class="text-xs sm:text-sm font-medium">Desarrollo Web Profesional</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight text-[#f7f7f7]">
+          Transformamos Ideas en 
+          <span class="text-[#6ccff6] animate-pulse-slow">Experiencias Digitales</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-[#f7f7f7]/80 mb-8">
+          Somos un equipo de desarrolladores expertos comprometidos con la creación
+          de soluciones web innovadoras y de alto impacto para tu negocio.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a
+            href="/contact"
+            class="w-full sm:w-auto hover-scale bg-[#6ccff6] text-[#0f0f0f] hover:bg-[#6ccff6]/90 px-5 py-3 rounded-lg text-base sm:text-lg inline-flex items-center justify-center"
+          >
+            Iniciar Proyecto
+          </a>
+          <a
+            href="/services"
+            class="w-full sm:w-auto hover-scale group border border-[#947b57] text-[#947b57] bg-black hover:bg-[#947b57]/10 px-5 py-3 rounded-lg text-base sm:text-lg inline-flex items-center justify-center"
+          >
+            Explorar Servicios
+            <ArrowRight class="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+          </a>
+        </div>
+      </div>
+
+      <!-- Columna derecha: imagen con overlay -->
+      <div data-aos="fade-left" class="relative">
+        <div class="relative z-10 rounded-xl overflow-hidden shadow-2xl hover-scale">
+          <img
+            src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+            alt="Development"
+            class="w-full object-cover"
+          />
+          <div class="absolute inset-0 bg-gradient-to-r from-[#0f0f0f]/20 to-[#6ccff6]/20 mix-blend-overlay"></div>
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-r from-[#6ccff6]/20 to-[#947b57]/20 rounded-xl filter blur-3xl -z-10"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Stats Section -->
+<section class="py-20 bg-[#0f0f0f] relative overflow-hidden">
+  <div class="absolute inset-0 -z-10 bg-[#947b57]/5"></div>
+  <div class="absolute inset-0 -z-10">
+    <div class="absolute top-0 left-0 w-96 h-96 bg-[#6ccff6]/10 rounded-full filter blur-3xl opacity-30 animate-float"></div>
+  </div>
+
+  <div class="container mx-auto px-4">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-8">
+      {
+        stats.map((stat, index) => (
+          <div
+            class="text-center"
+            data-aos="fade-up"
+            data-aos-delay={index * 100}
+          >
+            <div class="text-4xl font-bold text-[#6ccff6] mb-2 hover-glow">
+              {stat.number}
+            </div>
+            <div class="text-[#f7f7f7]/80">{stat.label}</div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-20 relative overflow-hidden">
+  <div class="absolute inset-0 -z-10 bg-gradient-to-b from-[#0f0f0f] to-[#0f0f0f]/95"></div>
+  <div class="absolute inset-0 -z-10">
+    <div class="absolute bottom-0 right-0 w-96 h-96 bg-[#947b57]/10 rounded-full filter blur-3xl opacity-30 animate-float"></div>
+  </div>
+
+  <div class="container mx-auto px-4">
+    <div class="max-w-3xl mx-auto text-center mb-16" data-aos="fade-up">
+      <h2 class="text-3xl md:text-4xl font-bold mb-4 text-[#f7f7f7]">
+        Nuestras Soluciones
+      </h2>
+      <p class="text-lg text-[#f7f7f7]/80">
+        Ofrecemos servicios completos de desarrollo web con las últimas
+        tecnologías
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+      {
+        features.map((feature, index) => {
+          const Icon = feature.icon;
+          return (
+            <div
+              class="glass-card p-6 rounded-xl hover-scale"
+              data-aos="fade-up"
+              data-aos-delay={index * 100}
+            >
+              <div class="bg-[#6ccff6]/10 rounded-lg p-4 w-fit mb-4 hover-glow">
+                <Icon class="h-6 w-6 text-[#6ccff6]" />
+              </div>
+              <h3 class="text-xl font-semibold mb-3 text-[#f7f7f7]">
+                {feature.title}
+              </h3>
+              <p class="text-[#f7f7f7]/80">{feature.description}</p>
+            </div>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="py-20 bg-[#0f0f0f] relative overflow-hidden">
+  <div class="absolute inset-0 -z-10 bg-[#947b57]/5"></div>
+  <div class="absolute inset-0 -z-10">
+    <div class="absolute top-0 left-0 w-96 h-96 bg-[#6ccff6]/10 rounded-full filter blur-3xl opacity-30 animate-float"></div>
+  </div>
+
+  <div class="container mx-auto px-4">
+    <div class="max-w-3xl mx-auto text-center mb-16" data-aos="fade-up">
+      <h2 class="text-3xl md:text-4xl font-bold mb-4 text-[#f7f7f7]">
+        Lo Que Dicen Nuestros Clientes
+      </h2>
+      <p class="text-lg text-[#f7f7f7]/80">
+        Testimonios de quienes han confiado en nosotros
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8">
+      {
+        testimonials.map((testimonial, index) => (
+          <div
+            class="glass-card p-6 rounded-xl hover-scale"
+            data-aos="fade-up"
+            data-aos-delay={index * 100}
+          >
+            <div class="flex gap-1 mb-4">
+              {Array.from({ length: testimonial.rating }).map((_, i) => (
+                <Star class="h-5 w-5 text-[#947b57] fill-[#947b57]" />
+              ))}
+            </div>
+            <p class="text-[#f7f7f7]/80 mb-4">{testimonial.text}</p>
+            <div>
+              <div class="font-semibold text-[#f7f7f7]">{testimonial.name}</div>
+              <div class="text-sm text-[#6ccff6]">{testimonial.company}</div>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-20 relative overflow-hidden">
+  <div class="absolute inset-0 -z-10 bg-gradient-to-b from-[#0f0f0f] to-[#0f0f0f]/95"></div>
+  <div class="absolute inset-0 -z-10">
+    <div class="absolute bottom-0 right-0 w-96 h-96 bg-[#947b57]/10 rounded-full filter blur-3xl opacity-30 animate-float"></div>
+  </div>
+
+  <div class="container mx-auto px-4">
+    <div
+      class="max-w-4xl mx-auto glass-card rounded-2xl p-8 md:p-12 text-center"
+      data-aos="zoom-in"
+    >
+      <h2 class="text-3xl md:text-4xl font-bold mb-4 text-[#f7f7f7]">
+        ¿Listo para Dar el Siguiente Paso?
+      </h2>
+      <p class="text-lg text-[#f7f7f7]/80 mb-8 max-w-2xl mx-auto">
+        Permítenos ayudarte a crear la solución digital perfecta para tu
+        negocio. Contáctanos hoy y comencemos a trabajar en tu proyecto.
+      </p>
+      <div class="flex flex-wrap gap-4 justify-center">
+        <a
+          href="/contact"
+          class="hover-scale bg-[#6ccff6] text-[#0f0f0f] hover:bg-[#6ccff6]/90 px-6 py-3 rounded-lg text-lg inline-flex items-center justify-center"
+        >
+          Solicitar Cotización
+        </a>
+        <a
+          href="/about"
+          class="hover-scale border bg-black border-[#947b57] text-[#947b57] hover:bg-[#947b57]/10 px-6 py-3 rounded-lg text-lg inline-flex items-center justify-center"
+        >
+          Conocer Más
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

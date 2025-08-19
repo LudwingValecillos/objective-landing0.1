@@ -1,0 +1,385 @@
+---
+import DefaultLayout from "../layouts/DefaultLayout.astro";
+import { Users, Target, Heart, CheckCircle, Zap, Github } from "@lucide/astro";
+
+const teamMembers = [
+  {
+    name: "Ludwing Valecillos",
+    role: "Full-Stack Developer",
+    bio: "Desarrollador Full-Stack especializado en Java y React, con experiencia en Spring Boot, Spring Security y PostgreSQL. Experto en integrar APIs y trabajar bajo metodologías ágiles para entregar soluciones web robustas y eficientes.",
+    image:
+        "./LudwingValecillos.png",
+    skills: [
+      "React",
+      "TypeScript",
+      "Redux",
+      "Tailwind CSS",
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Java",
+      "Spring Boot",
+      "Spring Security",
+      "Hibernate",
+      "JSON Web Tokens (JWT)",
+      "Postman",
+      "PostgreSQL",
+      "Git",
+      "GitHub",
+    ],
+    github: "https://github.com/LudwingValecillos",
+    linkedin: "https://www.linkedin.com/in/ludwingvalecillos/",
+  },
+  {
+    name: "Kevin Noviello",
+    role: "Tech-Lead Frontend Developer",
+    bio: "Tech-Lead Frontend Developer con amplia experiencia en React, Next.js y Node.js. Hábil en metodologías ágiles, gestión de proyectos y liderazgo de equipos, aportando soluciones innovadoras y de alta calidad.",
+    image:
+      "./kevin.jpeg",
+    skills: [
+      "React Js",
+      "Next Js",
+      "Node Js",
+      "AXIOS",
+      "Git/Github",
+      "Agile & Scrum",
+    ],
+    github: "https://github.com/kjnoviello",
+    linkedin: "https://www.linkedin.com/in/kevinjoelnoviello/",
+  },
+  {
+    name: "Camilo Rodriguez",
+    role: "Full-Stack Developer",
+    bio: "Full-Stack Developer y estudiante en la UTN, con experiencia en JavaScript, React, Next.js, Astro, Node.js y Express. Enfocado en crear aplicaciones eficientes y escalables, además de contar con habilidades en bases de datos como MongoDB y PostgreSQL.",
+    image: "/camilo.jpg",
+    skills: [
+      "NextJs",
+      "Desarrollo Web enfocado en Frontend",
+      "React",
+      "NextJS y Astro",
+      "TypeScript",
+      "Tailwind",
+      "NodeJS",
+      "Express",
+      "MongoDB",
+      "PostgreSQL",
+      "Supabase y Firebase",
+    ],
+    github: "https://github.com/rodriguezcamilo",
+    linkedin: "https://www.linkedin.com/in/rocamilo/",
+  },
+  {
+    name: "Lucio Morales",
+    role: "Full-Stack Developer",
+    bio: "Full-Stack Developer apasionado por solucionar problemas y crear experiencias web modernas con tecnologías actuales. Con experiencia en JavaScript, React y Node.js, se destaca en el análisis de requisitos y el diseño de interfaces intuitivas.",
+    image: "/lucio.jpg",
+    skills: ["Javascript", "React Js", "Node Js", "Express Js"],
+    github: "https://github.com/Lucio-Morales",
+    linkedin: "https://www.linkedin.com/in/lucio-morales/",
+  },
+];
+
+const values = [
+  {
+    title: "Excelencia",
+    description:
+      "Nos esforzamos por la más alta calidad en cada proyecto, buscando siempre superar las expectativas de nuestros clientes.",
+  },
+  {
+    title: "Innovación",
+    description:
+      "Mantenemosnos a la vanguardia de las últimas tecnologías y tendencias para ofrecer soluciones modernas y efectivas.",
+  },
+  {
+    title: "Colaboración",
+    description:
+      "Trabajamos en estrecha colaboración con nuestros clientes, asegurando que cada solución se alinee perfectamente con sus objetivos.",
+  },
+  {
+    title: "Transparencia",
+    description:
+      "Mantenemos una comunicación clara y honesta en cada etapa del proyecto, construyendo relaciones basadas en la confianza.",
+  },
+  {
+    title: "Pasión",
+    description:
+      "Nos apasiona lo que hacemos, y esta pasión se refleja en la calidad y dedicación que ponemos en cada proyecto.",
+  },
+  {
+    title: "Crecimiento",
+    description:
+      "Nos comprometemos a crecer junto con nuestros clientes, adaptándonos a sus necesidades cambiantes y ayudándolos a alcanzar sus metas.",
+  },
+];
+
+const processSteps = [
+  {
+    title: "Planificación",
+    description:
+      "Analizamos tus necesidades y definimos los objetivos del proyecto",
+  },
+  {
+    title: "Diseño",
+    description: "Creamos prototipos y diseños que reflejan tu visión",
+  },
+  {
+    title: "Desarrollo",
+    description: "Implementamos la solución con las mejores prácticas",
+  },
+  {
+    title: "Entrega",
+    description: "Lanzamos y damos soporte continuo a tu proyecto",
+  },
+];
+---
+
+<div class="pt-24 text-white">
+  <!-- Hero Section -->
+  <section class="py-16 relative overflow-hidden">
+    <div class="absolute inset-0 -z-10">
+      <div
+        class="absolute top-0 left-0 w-96 h-96 bg-[hsla(var(--primary)/0.1)] rounded-full filter blur-3xl opacity-30 animate-float"
+      >
+      </div>
+      <div
+        class="absolute bottom-0 right-0 w-96 h-96 bg-purple-400/10 rounded-full filter blur-3xl opacity-30 animate-float"
+        style="animation-delay: 2s"
+      >
+      </div>
+    </div>
+
+    <div class="container mx-auto px-4">
+      <div class="max-w-3xl mx-auto text-center mb-16">
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">Sobre Nosotros</h1>
+        <p class="text-xl text-muted-foreground">
+          Somos un equipo apasionado de desarrolladores dedicados a crear
+          soluciones digitales excepcionales que impulsan el éxito de nuestros
+          clientes.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+        {
+          [
+            {
+              icon: Users,
+              title: "Equipo Experto",
+              description:
+                "4 desarrolladores especializados en diferentes áreas",
+            },
+            {
+              icon: Target,
+              title: "Enfoque",
+              description: "Soluciones personalizadas para cada cliente",
+            },
+            {
+              icon: Heart,
+              title: "Compromiso",
+              description:
+                "Dedicados a la excelencia y satisfacción del cliente",
+            },
+          ].map((item, index) => {
+            const Icon = item.icon;
+            return (
+              <div
+                class="glass-card rounded-xl p-6 text-center hover-scale"
+                data-aos="fade-up"
+                data-aos-delay={index * 100}
+              >
+                <div class="bg-[hsla(var(--primary)/0.1)] rounded-lg p-4 w-fit mx-auto mb-4 hover-glow">
+                  <Icon class="h-8 w-8 text-[hsl(var(--primary))]" />
+                </div>
+                <h3 class="font-semibold text-lg mb-2">{item.title}</h3>
+                <p class="text-muted-foreground">{item.description}</p>
+              </div>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Values Section -->
+  <section class="py-16 bg-[#003366] relative overflow-hidden">
+    <div class="absolute inset-0 -z-10">
+      <div
+        class="absolute top-0 left-0 w-96 h-96 bg-[hsla(var(--primary)/0.1)] rounded-full filter blur-3xl opacity-30 animate-float"
+      >
+      </div>
+    </div>
+    <div class="container mx-auto px-4">
+      <div class="max-w-3xl mx-auto text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">
+          Nuestros Valores y Cultura
+        </h2>
+        <p class="text-lg text-muted-foreground">
+          Estos principios fundamentales guían nuestra forma de trabajar y
+          colaborar con nuestros clientes.
+        </p>
+      </div>
+
+      <div
+        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12"
+      >
+        {
+          values.map((value, index) => (
+            <div
+              class="flex gap-4"
+              data-aos="fade-up"
+              data-aos-delay={index * 100}
+            >
+              <div class="flex-shrink-0">
+                <CheckCircle class="h-6 w-6 text-[hsl(var(--primary))]" />
+              </div>
+              <div>
+                <h3 class="font-semibold text-lg mb-2">{value.title}</h3>
+                <p class="text-muted-foreground">{value.description}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Process Section -->
+  <section class="py-16 bg-[#09090b] relative overflow-hidden">
+    <div class="absolute inset-0 -z-10">
+      <div
+        class="absolute bottom-0 right-0 w-96 h-96 bg-purple-400/10 rounded-full filter blur-3xl opacity-30 animate-float"
+        style="animation-delay: 2s"
+      >
+      </div>
+    </div>
+    <div class="container mx-auto px-4">
+      <div class="max-w-3xl mx-auto text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">
+          Nuestro Proceso de Trabajo
+        </h2>
+        <p class="text-lg text-muted-foreground">
+          Un enfoque estructurado para garantizar el éxito de cada proyecto
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        {
+          processSteps.map((step, index) => (
+            <div
+              class="glass-card border-0 rounded-xl p-6 text-center hover-scale"
+              data-aos="fade-up"
+              data-aos-delay={index * 100}
+            >
+              <div class="bg-[hsla(var(--primary)/0.1)] rounded-lg p-4 w-fit mx-auto mb-4 hover-glow">
+                <Zap class="h-8 w-8 text-[hsl(var(--primary))]" />
+              </div>
+              <h3 class="font-semibold text-lg mb-2">{step.title}</h3>
+              <p class="text-muted-foreground">{step.description}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Team Section -->
+  <section class="py-16 bg-[#09090b] relative overflow-hidden">
+    <div class="absolute inset-0 -z-10">
+      <div
+        class="absolute bottom-0 right-0 w-96 h-96 bg-purple-400/10 rounded-full filter blur-3xl opacity-30 animate-float"
+        style="animation-delay: 2s"
+      >
+      </div>
+    </div>
+    <div class="container mx-auto px-4">
+      <div class="max-w-3xl mx-auto text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">
+          Conoce a Nuestro Equipo
+        </h2>
+        <p class="text-lg text-muted-foreground">
+          Un grupo de desarrolladores y diseñadores apasionados comprometidos
+          con la entrega de productos digitales excepcionales.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        {
+          teamMembers.map((member) => (
+            <div
+              class="glass-card rounded-xl hover-scale flex flex-col"
+              data-aos="fade-up"
+            >
+              <img
+                src={member.image}
+                alt={member.name}
+                class="object-cover mx-auto mb-4"
+              />
+              <div class="p-6 flex flex-col justify-between flex-1">
+                <div>
+                  <h3 class="text-xl font-semibold mb-1 text-[#f7f7f7]">
+                    {member.name}
+                  </h3>
+                  <p class="text-[#6ccff6] mb-2">{member.role}</p>
+                  <p class="text-[#f7f7f7]/80 text-sm mb-4">{member.bio}</p>
+                  <div class="flex flex-wrap gap-2 mb-4">
+                    {member.skills.map((skill) => (
+                      <span class="bg-[#6ccff6]/20 text-[#6ccff6] text-xs px-2 py-1 rounded">
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+                <div class="flex gap-4 mt-4">
+                  <a
+                    href={member.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Github class="h-6 w-6 transition-colors text-muted-foreground hover:text-[hsl(var(--primary))]" />
+                  </a>
+                  {member.linkedin && (
+                    <a
+                      href={member.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <Users class="h-6 w-6 transition-colors text-muted-foreground hover:text-[hsl(var(--primary))]" />
+                    </a>
+                  )}
+                </div>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-20 bg-[#003366] relative overflow-hidden">
+    <div class="absolute inset-0 -z-10">
+      <div
+        class="absolute top-0 left-0 w-96 h-96 bg-[hsla(var(--primary)/0.1)] rounded-full filter blur-3xl opacity-30 animate-float"
+      >
+      </div>
+    </div>
+    <div class="container mx-auto px-4">
+      <div
+        class="max-w-4xl mx-auto glass-card rounded-2xl p-8 md:p-12 text-center"
+      >
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">
+          ¿Listo para Trabajar Juntos?
+        </h2>
+        <p class="text-muted-foreground text-lg mb-8 max-w-2xl mx-auto">
+          Contáctanos hoy para discutir cómo podemos ayudar a hacer realidad tu
+          proyecto.
+        </p>
+        <a
+          href="/contact"
+          class="hover-scale bg-[#6ccff6] text-[#0f0f0f] hover:bg-[#6ccff6]/90 px-6 py-3 rounded-lg text-lg inline-flex items-center justify-center"
+        >
+          Iniciar una Conversación
+        </a>
+      </div>
+    </div>
+  </section>
+</div>

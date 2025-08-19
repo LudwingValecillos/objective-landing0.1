@@ -1,0 +1,295 @@
+---
+import { Mail, Phone, MapPin } from "@lucide/astro";
+---
+
+<div class="pt-24 bg-gradient-to-br from-[#0f0c29] via-[#302b63] to-[#24243e] text-white min-h-screen">
+  <!-- Hero Section -->
+  <section class="py-16 relative overflow-hidden">
+    <!-- Burbujas animadas de fondo -->
+    <div class="absolute inset-0 -z-10 pointer-events-none">
+      <div class="absolute top-0 left-0 w-80 h-80 bg-indigo-500/20 rounded-full blur-3xl animate-pulse-slow" />
+      <div class="absolute bottom-0 right-0 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl animate-pulse-slow delay-2000" />
+    </div>
+
+    <div class="container mx-auto px-4">
+      <div class="max-w-3xl mx-auto text-center mb-16" data-aos="fade-down" data-aos-delay="100">
+        <h1 class="text-5xl font-extrabold mb-4 text-white drop-shadow-md">
+          Contáctanos
+        </h1>
+        <p class="text-lg text-gray-300">
+          Estamos listos para ayudarte a hacer realidad tu proyecto.
+          Envíanos un mensaje y nos pondremos en contacto contigo lo antes posible.
+        </p>
+      </div>
+
+      <!-- Info Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+        {[
+          {
+            icon: Mail,
+            title: "Email",
+            content: "objective.software@gmail.com",
+            link: "mailto:objective.software@gmail.com",
+          },
+          {
+            icon: Phone,
+            title: "Teléfono",
+            content: "+54 (11) 7368-0952",
+            link: "tel:+541173680952",
+          },
+          {
+            icon: MapPin,
+            title: "Ubicación",
+            content: "Buenos Aires, Argentina",
+            link: "https://maps.google.com?q=Buenos+Aires,+Argentina",
+          },
+        ].map((item, index) => {
+          const Icon = item.icon;
+          return (
+            <div
+              data-aos="fade-up"
+              data-aos-delay={100 * (index + 1)}
+              class="bg-gradient-to-tr from-[#1e1e2f] to-[#2d2d44] rounded-2xl p-6 text-center shadow-xl border border-white/10 transition-transform transform hover:-translate-y-1 hover:shadow-2xl"
+            >
+              <div class="bg-white/10 rounded-full p-4 w-fit mx-auto mb-4 shadow-md">
+                <Icon class="h-8 w-8 text-blue-400" />
+              </div>
+              <h3 class="font-semibold text-lg text-white mb-2">
+                {item.title}
+              </h3>
+              <a
+                href={item.link}
+                class="text-blue-300 hover:text-white transition-colors"
+                target="_blank"
+                rel="noopener"
+              >
+                {item.content}
+              </a>
+            </div>
+          );
+        })}
+      </div>
+
+      <!-- Contact Form -->
+      <div 
+        data-aos="fade-up" 
+        data-aos-delay="400"
+        class="max-w-3xl mx-auto bg-white/5 backdrop-blur-md rounded-2xl p-10 shadow-2xl border border-white/10"
+      >
+        <form id="contact-form" class="space-y-6" onsubmit="return false;">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label
+                for="name"
+                class="block text-sm font-semibold mb-2 text-white"
+              >
+                Nombre
+              </label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                class="w-full px-4 py-3 rounded-lg bg-[#111827] text-white border border-white/20 focus:outline-none focus:ring-2 focus:ring-blue-500 placeholder:text-gray-400"
+                placeholder="Tu nombre"
+                required
+              />
+            </div>
+            <div>
+              <label
+                for="email"
+                class="block text-sm font-semibold mb-2 text-white"
+              >
+                Email
+              </label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                class="w-full px-4 py-3 rounded-lg bg-[#111827] text-white border border-white/20 focus:outline-none focus:ring-2 focus:ring-blue-500 placeholder:text-gray-400"
+                placeholder="tu@email.com"
+                required
+              />
+            </div>
+          </div>
+          <div>
+            <label
+              for="phone"
+              class="block text-sm font-semibold mb-2 text-white"
+            >
+              Teléfono
+            </label>
+            <input
+              type="text"
+              id="phone"
+              name="phone"
+              class="w-full px-4 py-3 rounded-lg bg-[#111827] text-white border border-white/20 focus:outline-none focus:ring-2 focus:ring-blue-500 placeholder:text-gray-400"
+              placeholder="Ej: +54 911 1234 5678"
+            />
+          </div>
+          <div>
+            <label
+              for="message"
+              class="block text-sm font-semibold mb-2 text-white"
+            >
+              Mensaje
+            </label>
+            <textarea
+              id="message"
+              name="message"
+              rows="5"
+              class="w-full px-4 py-3 rounded-lg bg-[#111827] text-white border border-white/20 focus:outline-none focus:ring-2 focus:ring-blue-500 placeholder:text-gray-400"
+              placeholder="Cuéntanos más sobre tu proyecto..."
+              required
+            ></textarea>
+          </div>
+
+          <p id="success-msg" class="text-sm font-medium"></p>
+
+          <button
+            id="submit-btn"
+            type="submit"
+            class="w-full px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-500 text-white font-bold rounded-xl hover:opacity-90 transition-opacity hover:scale-[1.01] disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            Enviar Mensaje
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  // @ts-nocheck
+  const EMAILJS_CONFIG = {
+    SERVICE_ID: import.meta.env.PUBLIC_EMAILJS_SERVICE_ID,
+    TEMPLATE_ID: import.meta.env.PUBLIC_EMAILJS_TEMPLATE_ID,
+    PUBLIC_KEY: import.meta.env.PUBLIC_EMAILJS_PUBLIC_KEY
+  };
+
+  function loadEmailJS() {
+    return new Promise<void>((resolve, reject) => {
+      if (typeof window.emailjs !== 'undefined') {
+        resolve();
+        return;
+      }
+      
+      const script = document.createElement('script');
+      script.src = 'https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js';
+      script.async = true;
+      script.onload = () => resolve();
+      script.onerror = () => reject(new Error('EmailJS load failed'));
+      document.head.appendChild(script);
+    });
+  }
+
+  async function initializeEmailForm() {
+    try {
+      await loadEmailJS();
+      
+      if (typeof window.emailjs === 'undefined') {
+        throw new Error('EmailJS not available');
+      }
+
+      window.emailjs.init(EMAILJS_CONFIG.PUBLIC_KEY);
+      
+      const form = document.getElementById("contact-form");
+      const successMsg = document.getElementById("success-msg");
+      const submitBtn = document.getElementById("submit-btn");
+      let loading = false;
+
+      if (!form || !successMsg || !submitBtn) return;
+
+      form.addEventListener("submit", async function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        
+        if (loading) return false;
+
+        const formData = new FormData(form);
+        const name = formData.get('name') ? formData.get('name').trim() : '';
+        const email = formData.get('email') ? formData.get('email').trim() : '';
+        const message = formData.get('message') ? formData.get('message').trim() : '';
+        const phone = formData.get('phone') ? formData.get('phone').trim() : '';
+
+        if (!name || !email || !message) {
+          showMessage("Por favor completa todos los campos requeridos", "error");
+          return false;
+        }
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          showMessage("Por favor ingresa un email válido", "error");
+          return false;
+        }
+
+        if (message.length < 10) {
+          showMessage("El mensaje debe tener al menos 10 caracteres", "error");
+          return false;
+        }
+
+        loading = true;
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Enviando...";
+        clearMessage();
+
+        const templateParams = {
+          from_name: name,
+          reply_to: email,
+          phone: phone || "No proporcionado",
+          message: message,
+          to_email: "objective.software@gmail.com"
+        };
+
+        try {
+          await window.emailjs.send(
+            EMAILJS_CONFIG.SERVICE_ID,
+            EMAILJS_CONFIG.TEMPLATE_ID,
+            templateParams
+          );
+
+          showMessage("¡Mensaje enviado correctamente! Te contactaremos pronto.", "success");
+          form.reset();
+
+        } catch (error) {
+          if (error.status === 422) {
+            showMessage("Error de validación. Verifica que todos los campos estén completos.", "error");
+          } else if (error.status === 400) {
+            showMessage("Error en la configuración del servicio de email.", "error");
+          } else {
+            showMessage("Error al enviar el mensaje. Por favor inténtalo de nuevo.", "error");
+          }
+        } finally {
+          loading = false;
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Enviar Mensaje";
+        }
+
+        return false;
+      });
+
+      function showMessage(text, type) {
+        successMsg.textContent = text;
+        successMsg.className = type === "success" 
+          ? "text-green-400 text-sm font-medium"
+          : "text-red-400 text-sm font-medium";
+      }
+
+      function clearMessage() {
+        successMsg.textContent = "";
+        successMsg.className = "";
+      }
+    
+    } catch (error) {
+      const errorMsg = document.getElementById("success-msg");
+      if (errorMsg) {
+        errorMsg.textContent = "Error cargando el servicio de email. Intenta recargar la página.";
+        errorMsg.className = "text-red-400 text-sm font-medium";
+      }
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initializeEmailForm);
+  } else {
+    setTimeout(initializeEmailForm, 100);
+  }
+</script>

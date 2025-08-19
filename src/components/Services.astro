@@ -1,0 +1,436 @@
+---
+import { Code, Layout, Layers, Settings, BarChart } from "@lucide/astro";
+---
+
+<div class="pt-24 pb-16 text-white">
+  <!-- Hero Section -->
+  <section class="py-16 md:py-24">
+    <div class="container mx-auto px-4">
+      <div class="max-w-3xl mx-auto text-center">
+        <h1 class="text-4xl md:text-5xl font-bold mb-6">
+          Somos <span class="text-[hsl(var(--primary))]">OBJECTIVE</span>
+        </h1>
+        <p class="text-xl text-muted-foreground mb-8">
+          Ofrecemos servicios de desarrollo web personalizado para empresas y
+          particulares. Con tecnologías de vanguardia, creamos soluciones
+          escalables y eficientes que crecen junto a tu negocio.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Desarrollo Web a Medida -->
+  <section id="web-dev" class="py-16 bg-[#003366] relative overflow-hidden">
+    <div class="absolute inset-0 -z-10">
+      <div
+        class="absolute top-0 left-0 w-96 h-96 bg-[hsl(var(--primary)/0.1)] rounded-full filter blur-3xl opacity-30 animate-float"
+      >
+      </div>
+    </div>
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div data-aos="fade-right">
+          <div
+            class="bg-[hsl(var(--primary)/0.1)] rounded-lg p-4 w-fit mb-6 hover-glow"
+          >
+            <Code class="h-8 w-8 text-[hsl(var(--primary))]" />
+          </div>
+
+          <h2 class="text-3xl font-bold mb-4">Desarrollo Web a Medida</h2>
+          <p class="text-muted-foreground mb-6">
+            Creamos aplicaciones web personalizadas que se alinean con las
+            necesidades y objetivos específicos de tu negocio. Nuestro proceso
+            de desarrollo se centra en crear soluciones escalables y mantenibles
+            que crecen con tu empresa.
+          </p>
+          <ul class="space-y-3 mb-8">
+            <li class="flex items-start gap-3">
+              <div class="rounded-full bg-[hsl(var(--primary)/0.1)] p-1">
+                <div class="w-2 h-2 rounded-full bg-[hsl(var(--primary))]">
+                </div>
+              </div>
+              <span>Aplicaciones Web Progresivas (PWAs)</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <div class="rounded-full bg-[hsl(var(--primary)/0.1)] p-1">
+                <div class="w-2 h-2 rounded-full bg-[hsl(var(--primary))]">
+                </div>
+              </div>
+              <span>Aplicaciones de Página Única (SPAs)</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <div class="rounded-full bg-[hsl(var(--primary)/0.1)] p-1">
+                <div class="w-2 h-2 rounded-full bg-[hsl(var(--primary))]">
+                </div>
+              </div>
+              <span>Plataformas de comercio electrónico</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <div class="rounded-full bg-[hsl(var(--primary)/0.1)] p-1">
+                <div class="w-2 h-2 rounded-full bg-[hsl(var(--primary))]">
+                </div>
+              </div>
+              <span>Aplicaciones empresariales personalizadas</span>
+            </li>
+          </ul>
+          <a
+            href="/contact"
+            class="inline-block px-6 py-3 bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))] rounded hover:bg-[hsl(var(--primary)/0.9)] transition"
+          >
+            Solicitar una Cotización
+          </a>
+        </div>
+        <div class="relative" data-aos="fade-left">
+          <div
+            class="absolute -z-10 top-0 right-0 w-72 h-72 bg-[hsl(var(--primary)/0.1)] rounded-full filter blur-3xl opacity-30 animate-pulse-slow"
+          >
+          </div>
+          <div class="rounded-xl overflow-hidden shadow-xl hover-scale">
+            <img
+              src="https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+              alt="Desarrollo Web a Medida"
+              class="w-full aspect-video object-cover"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Diseño Moderno UI/UX -->
+  <section id="ui-ux" class="py-16 bg-[#09090b] relative overflow-hidden">
+    <div class="absolute inset-0 -z-10">
+      <div
+        class="absolute bottom-0 right-0 w-96 h-96 bg-purple-400/10 rounded-full filter blur-3xl opacity-30 animate-float"
+        style="animation-delay: 2s"
+      >
+      </div>
+    </div>
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div class="order-2 lg:order-1 relative" data-aos="fade-right">
+          <div
+            class="absolute -z-10 top-0 left-0 w-72 h-72 bg-blue-400/10 rounded-full filter blur-3xl opacity-30 animate-pulse-slow"
+          >
+          </div>
+          <div class="rounded-xl overflow-hidden shadow-xl hover-scale">
+            <img
+              src="https://images.unsplash.com/photo-1605810230434-7631ac76ec81?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+              alt="Diseño UI/UX"
+              class="w-full aspect-video object-cover"
+            />
+          </div>
+        </div>
+        <div class="order-1 lg:order-2" data-aos="fade-left">
+          <div
+            class="bg-[hsl(var(--primary)/0.1)] rounded-lg p-4 w-fit mb-6 hover-glow"
+          >
+            <Layout class="h-8 w-8 text-[hsl(var(--primary))]" />
+          </div>
+          <h2 class="text-3xl font-bold mb-4">Diseño Moderno UI/UX</h2>
+          <p class="text-muted-foreground mb-6">
+            Creamos interfaces de usuario intuitivas y experiencias atractivas
+            que deleitan a los usuarios y cumplen los objetivos comerciales.
+            Nuestro proceso de diseño es colaborativo, centrado en el usuario y
+            enfocado en lograr resultados tangibles.
+          </p>
+          <ul class="space-y-3 mb-8">
+            <li class="flex items-start gap-3">
+              <div class="rounded-full bg-[hsl(var(--primary)/0.1)] p-1">
+                <div class="w-2 h-2 rounded-full bg-[hsl(var(--primary))]">
+                </div>
+              </div>
+              <span>Investigación de usuarios y perfiles</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <div class="rounded-full bg-[hsl(var(--primary)/0.1)] p-1">
+                <div class="w-2 h-2 rounded-full bg-[hsl(var(--primary))]">
+                </div>
+              </div>
+              <span>Wireframes y prototipos interactivos</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <div class="rounded-full bg-[hsl(var(--primary)/0.1)] p-1">
+                <div class="w-2 h-2 rounded-full bg-[hsl(var(--primary))]">
+                </div>
+              </div>
+              <span>Sistemas de diseño y guías de estilo</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <div class="rounded-full bg-[hsl(var(--primary)/0.1)] p-1">
+                <div class="w-2 h-2 rounded-full bg-[hsl(var(--primary))]">
+                </div>
+              </div>
+              <span>Diseño de interacción y animaciones</span>
+            </li>
+          </ul>
+          <a
+            href="/contact"
+            class="inline-block px-6 py-3 bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))] rounded hover:bg-[hsl(var(--primary)/0.9)] transition"
+          >
+            Solicitar una Cotización
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Integraciones de API y Sistemas -->
+  <section id="api" class="py-16 bg-[#003366] relative overflow-hidden">
+    <div class="absolute inset-0 -z-10">
+      <div
+        class="absolute top-0 left-0 w-96 h-96 bg-[hsl(var(--primary)/0.1)] rounded-full filter blur-3xl opacity-30 animate-float"
+      >
+      </div>
+    </div>
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div data-aos="fade-right">
+          <div
+            class="bg-[hsl(var(--primary)/0.1)] rounded-lg p-4 w-fit mb-6 hover-glow"
+          >
+            <Layers class="h-8 w-8 text-[hsl(var(--primary))]" />
+          </div>
+          <h2 class="text-3xl font-bold mb-4">
+            Integraciones de API y Sistemas
+          </h2>
+          <p class="text-muted-foreground mb-6">
+            Conectamos tus aplicaciones sin problemas con servicios de terceros
+            y aseguramos que todos tus sistemas trabajen juntos de manera
+            eficiente. Nuestras integraciones son seguras, confiables y
+            construidas para la escalabilidad.
+          </p>
+          <ul class="space-y-3 mb-8">
+            <li class="flex items-start gap-3">
+              <div class="rounded-full bg-[hsl(var(--primary)/0.1)] p-1">
+                <div class="w-2 h-2 rounded-full bg-[hsl(var(--primary))]">
+                </div>
+              </div>
+              <span>Desarrollo de API RESTful</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <div class="rounded-full bg-[hsl(var(--primary)/0.1)] p-1">
+                <div class="w-2 h-2 rounded-full bg-[hsl(var(--primary))]">
+                </div>
+              </div>
+              <span>Integración de pasarelas de pago</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <div class="rounded-full bg-[hsl(var(--primary)/0.1)] p-1">
+                <div class="w-2 h-2 rounded-full bg-[hsl(var(--primary))]">
+                </div>
+              </div>
+              <span>Conexión con CRM y ERP</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <div class="rounded-full bg-[hsl(var(--primary)/0.1)] p-1">
+                <div class="w-2 h-2 rounded-full bg-[hsl(var(--primary))]">
+                </div>
+              </div>
+              <span>Integración con APIs de terceros</span>
+            </li>
+          </ul>
+          <a
+            href="/contact"
+            class="inline-block px-6 py-3 bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))] rounded hover:bg-[hsl(var(--primary)/0.9)] transition"
+          >
+            Solicitar una Cotización
+          </a>
+        </div>
+        <div class="relative" data-aos="fade-left">
+          <div
+            class="absolute -z-10 top-0 right-0 w-72 h-72 bg-[hsl(var(--primary)/0.1)] rounded-full filter blur-3xl opacity-30 animate-pulse-slow"
+          >
+          </div>
+          <div class="rounded-xl overflow-hidden shadow-xl hover-scale">
+            <img
+              src="https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+              alt="Integraciones de API y Sistemas"
+              class="w-full aspect-video object-cover"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mantenimiento y Soporte -->
+  <section id="maintenance" class="py-16 bg-[#09090b] relative overflow-hidden">
+    <div class="absolute inset-0 -z-10">
+      <div
+        class="absolute bottom-0 right-0 w-96 h-96 bg-purple-400/10 rounded-full filter blur-3xl opacity-30 animate-float"
+        style="animation-delay: 2s"
+      >
+      </div>
+    </div>
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div class="order-2 lg:order-1 relative" data-aos="fade-right">
+          <div
+            class="absolute -z-10 top-0 left-0 w-72 h-72 bg-blue-400/10 rounded-full filter blur-3xl opacity-30 animate-pulse-slow"
+          >
+          </div>
+          <div class="rounded-xl overflow-hidden shadow-xl hover-scale">
+            <img
+              src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+              alt="Mantenimiento y Soporte"
+              class="w-full aspect-video object-cover"
+            />
+          </div>
+        </div>
+        <div class="order-1 lg:order-2" data-aos="fade-left">
+          <div
+            class="bg-[hsl(var(--primary)/0.1)] rounded-lg p-4 w-fit mb-6 hover-glow"
+          >
+            <Settings class="h-8 w-8 text-[hsl(var(--primary))]" />
+          </div>
+          <h2 class="text-3xl font-bold mb-4">Mantenimiento y Soporte</h2>
+          <p class="text-muted-foreground mb-6">
+            Ofrecemos mantenimiento y soporte continuo para asegurar que tus
+            aplicaciones se mantengan seguras, actualizadas y funcionen de forma
+            óptima. Nuestros planes de soporte son flexibles y se adaptan a tus
+            necesidades específicas.
+          </p>
+          <ul class="space-y-3 mb-8">
+            <li class="flex items-start gap-3">
+              <div class="rounded-full bg-[hsl(var(--primary)/0.1)] p-1">
+                <div class="w-2 h-2 rounded-full bg-[hsl(var(--primary))]">
+                </div>
+              </div>
+              <span>Actualizaciones de seguridad</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <div class="rounded-full bg-[hsl(var(--primary)/0.1)] p-1">
+                <div class="w-2 h-2 rounded-full bg-[hsl(var(--primary))]">
+                </div>
+              </div>
+              <span>Monitoreo de rendimiento</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <div class="rounded-full bg-[hsl(var(--primary)/0.1)] p-1">
+                <div class="w-2 h-2 rounded-full bg-[hsl(var(--primary))]">
+                </div>
+              </div>
+              <span>Corrección de errores y soporte</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <div class="rounded-full bg-[hsl(var(--primary)/0.1)] p-1">
+                <div class="w-2 h-2 rounded-full bg-[hsl(var(--primary))]">
+                </div>
+              </div>
+              <span>Mejoras continuas</span>
+            </li>
+          </ul>
+          <a
+            href="/contact"
+            class="inline-block px-6 py-3 bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))] rounded hover:bg-[hsl(var(--primary)/0.9)] transition"
+          >
+            Solicitar una Cotización
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Optimización SEO y Rendimiento -->
+  <section id="seo" class="py-16 bg-[#003366] relative overflow-hidden">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div data-aos="fade-right">
+          <div class="bg-[hsl(var(--primary)/0.1)] rounded-lg p-4 w-fit mb-6">
+            <BarChart class="h-8 w-8 text-[hsl(var(--primary))]" />
+          </div>
+          <h2 class="text-3xl font-bold mb-4">
+            Optimización SEO y de Rendimiento
+          </h2>
+          <p class="text-muted-foreground mb-6">
+            Mejoramos tu visibilidad en motores de búsqueda y aceleramos la
+            velocidad de carga para una experiencia sobresaliente en todos los
+            dispositivos.
+          </p>
+          <ul class="space-y-3 mb-8">
+            <li class="flex items-start gap-3">
+              <div class="rounded-full bg-[hsl(var(--primary)/0.1)] p-1">
+                <div class="w-2 h-2 rounded-full bg-[hsl(var(--primary))]">
+                </div>
+              </div>
+              <span>Auditorías SEO técnicas</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <div class="rounded-full bg-[hsl(var(--primary)/0.1)] p-1">
+                <div class="w-2 h-2 rounded-full bg-[hsl(var(--primary))]">
+                </div>
+              </div>
+              <span>Optimización de rendimiento</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <div class="rounded-full bg-[hsl(var(--primary)/0.1)] p-1">
+                <div class="w-2 h-2 rounded-full bg-[hsl(var(--primary))]">
+                </div>
+              </div>
+              <span>Enfoque mobile-first</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <div class="rounded-full bg-[hsl(var(--primary)/0.1)] p-1">
+                <div class="w-2 h-2 rounded-full bg-[hsl(var(--primary))]">
+                </div>
+              </div>
+              <span>Mejora de Core Web Vitals</span>
+            </li>
+          </ul>
+          <a
+            href="/contact"
+            class="inline-block px-6 py-3 bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))] rounded hover:bg-[hsl(var(--primary)/0.9)] transition"
+          >
+            Solicitar una Cotización
+          </a>
+        </div>
+        <div class="relative" data-aos="fade-left">
+          <div
+            class="absolute -z-10 top-0 right-0 w-72 h-72 bg-[hsl(var(--primary)/0.1)] rounded-full filter blur-3xl opacity-30"
+          >
+          </div>
+          <div class="rounded-xl overflow-hidden shadow-xl hover-scale">
+            <img
+              src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+              alt="Optimización SEO y de Rendimiento"
+              class="w-full aspect-video object-cover"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tarjeta de contacto -->
+  <section
+    class="py-20 bg-[hsl(var(--primary-background)/1)] relative overflow-hidden"
+  >
+    <div class="absolute inset-0 -z-10">
+      <div
+        class="absolute top-0 left-0 w-96 h-96 bg-[hsl(var(--primary)/0.1)] rounded-full filter blur-3xl opacity-30 animate-float"
+      >
+      </div>
+    </div>
+    <div class="container mx-auto px-4">
+      <div
+        class="max-w-4xl mx-auto glass-card rounded-2xl p-8 md:p-12 text-center"
+        data-aos="zoom-in"
+      >
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">
+          ¿Listo para Transformar Tu Presencia Digital?
+        </h2>
+        <p class="text-muted-foreground text-lg mb-8 max-w-2xl mx-auto">
+          Contáctanos hoy mismo para definir tu proyecto y llevar tu marca al
+          siguiente nivel.
+        </p>
+        <a
+          href="/contact"
+          class="inline-block px-6 py-3 bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))] rounded hover:bg-[hsl(var(--primary)/0.9)] transition"
+        >
+          Iniciar una Conversación
+        </a>
+      </div>
+    </div>
+  </section>
+</div>

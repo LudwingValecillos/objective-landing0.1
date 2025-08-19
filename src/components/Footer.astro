@@ -1,0 +1,189 @@
+---
+import { Github, Linkedin, Mail, MapPin, PhoneCall } from "@lucide/astro";
+
+// Obtener el año actual en el frontmatter
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="bg-[#003366] py-12 text-white">
+  <div class="container mx-auto px-4">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <!-- Logo y descripción -->
+      <div>
+        <a href="/" class="flex items-center gap-2">
+          <img src="/logo4.png" alt="Logo Objective" class="w-10 h-10" />
+          <span class="text-2xl text-foreground">OBJECTIVE</span>
+        </a>
+        <p class="text-muted-foreground text-sm mb-6">
+          Construimos aplicaciones web modernas con tecnologías de vanguardia.
+        </p>
+        <div class="flex space-x-4">
+          <a
+            href="https://github.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-muted-foreground hover:text-[hsl(var(--primary))] transition-colors"
+          >
+            <Github class="w-5 h-5" />
+          </a>
+          <a
+            href="https://linkedin.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-muted-foreground hover:text-[hsl(var(--primary))] transition-colors"
+          >
+            <Linkedin class="w-5 h-5" />
+          </a>
+          <a
+            href="mailto:objective.software@gmail.com"
+            class="text-muted-foreground hover:text-[hsl(var(--primary))] transition-colors"
+          >
+            <Mail class="w-5 h-5" />
+          </a>
+        </div>
+      </div>
+
+      <!-- Enlaces Rápidos -->
+      <div>
+        <h3 class="font-semibold text-foreground mb-4">Enlaces Rápidos</h3>
+        <ul class="space-y-2">
+          <li>
+            <a
+              href="/"
+              class="text-muted-foreground hover:text-[hsl(var(--primary))] transition-colors text-sm"
+            >
+              Inicio
+            </a>
+          </li>
+          <li>
+            <a
+              href="/services"
+              class="text-muted-foreground hover:text-[hsl(var(--primary))] transition-colors text-sm"
+            >
+              Servicios
+            </a>
+          </li>
+          <li>
+            <a
+              href="/about"
+              class="text-muted-foreground hover:text-[hsl(var(--primary))] transition-colors text-sm"
+            >
+              Sobre Nosotros
+            </a>
+          </li>
+          <li>
+            <a
+              href="/contact"
+              class="text-muted-foreground hover:text-[hsl(var(--primary))] transition-colors text-sm"
+            >
+              Contacto
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Servicios -->
+      <div>
+        <h3 class="font-semibold text-foreground mb-4">Nuestros Servicios</h3>
+        <ul class="space-y-2">
+          <li>
+            <a
+              href="/services#web-dev"
+              class="text-muted-foreground hover:text-[hsl(var(--primary))] transition-colors text-sm"
+            >
+              Desarrollo Web a Medida
+            </a>
+          </li>
+          <li>
+            <a
+              href="/services#ui-ux"
+              class="text-muted-foreground hover:text-[hsl(var(--primary))] transition-colors text-sm"
+            >
+              Diseño Moderno UI/UX
+            </a>
+          </li>
+          <li>
+            <a
+              href="/services#api"
+              class="text-muted-foreground hover:text-[hsl(var(--primary))] transition-colors text-sm"
+            >
+              Integraciones de API y Sistemas
+            </a>
+          </li>
+          <li>
+            <a
+              href="/services#maintenance"
+              class="text-muted-foreground hover:text-[hsl(var(--primary))] transition-colors text-sm"
+            >
+              Mantenimiento y Soporte
+            </a>
+          </li>
+          <li>
+            <a
+              href="/services#seo"
+              class="text-muted-foreground hover:text-[hsl(var(--primary))] transition-colors text-sm"
+            >
+              Optimización SEO y de Rendimiento
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Información de Contacto -->
+      <div>
+        <h3 class="font-semibold text-foreground mb-4">Información de Contacto</h3>
+        <ul class="space-y-3">
+          <li class="flex items-start gap-3">
+            <Mail class="w-5 h-5 text-muted-foreground" />
+            <span class="text-muted-foreground text-sm">
+              <a
+                href="mailto:objective.software@gmail.com"
+                class="hover:text-[hsl(var(--primary))] transition-colors"
+              >
+                objective.software@gmail.com
+              </a>
+            </span>
+          </li>
+          <li class="flex items-start gap-3">
+            <PhoneCall class="w-5 h-5 text-muted-foreground" />
+            <span class="text-muted-foreground text-sm">
+              <a
+                href="tel:+541173980952"
+                class="hover:text-[hsl(var(--primary))] transition-colors"
+              >
+                +54 (11) 7398-0952
+              </a>
+            </span>
+          </li>
+          <li class="flex items-start gap-3">
+            <MapPin class="w-5 h-5 text-muted-foreground" />
+            <span class="text-muted-foreground text-sm">
+              Trabajando remotamente desde cualquier parte del mundo
+            </span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Línea divisoria y derechos reservados -->
+    <div class="border-t border-border mt-12 pt-6 flex flex-col md:flex-row justify-between items-center">
+      <p class="text-muted-foreground text-sm">
+        © {currentYear} Objective. Todos los derechos reservados.
+      </p>
+      <div class="mt-4 md:mt-0 flex space-x-6">
+        <a
+          href="/privacy"
+          class="text-muted-foreground hover:text-[hsl(var(--primary))] transition-colors text-sm"
+        >
+          Política de Privacidad
+        </a>
+        <a
+          href="/terms"
+          class="text-muted-foreground hover:text-[hsl(var(--primary))] transition-colors text-sm"
+        >
+          Términos de Servicio
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
